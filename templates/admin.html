@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Bảng Quản trị | APK Download Center{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h2>Quản lý Ứng dụng</h2>
+    <button class="add-btn" onclick="toggleForm()">+ Thêm APK Mới</button>
+</div>
+
+<div id="uploadForm" class="form-container upload-form" style="display: none;">
+    <h3>Thêm sản phẩm mới</h3>
+    <form action="/admin/upload" method="POST">
+        <div class="input-row">
+            <div class="input-group">
+                <label for="name">Tên sản phẩm</label>
+                <input type="text" id="name" name="name" required placeholder="Ví dụ: Facebook Lite">
+            </div>
+            <div class="input-group">
+                <label for="version">Phiên bản</label>
+                <input type="text" id="version" name="version" required placeholder="Ví dụ: v2.4.1">
+            </div>
+        </div>
+        <div class="input-group">
+            <label for="gdrive_link">Link Google Drive</label>
+            <input type="url" id="gdrive_link" name="gdrive_link" required placeholder="https://drive.google.com/...">
+        </div>
+        <div class="input-group">
+            <label for="notification">Thông báo (Tùy chọn)</label>
+            <textarea id="notification" name="notification" placeholder="Bản cập nhật vá lỗi bảo mật..."></textarea>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="submit-btn">Lưu thông tin</button>
+            <button type="button" class="cancel-btn" onclick="toggleForm()">Hủy</button>
+        </div>
+    </form>
+</div>
+
+<div class="apk-list-admin">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Tên</th>
+                <th>Version</th>
+                <th>Link Drive</th>
+                <th>Ngày tạo</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for apk in apks %}
+            <tr>
+                <td><strong>{{ apk.name }}</strong></td>
+                <td>{{ apk.version }}</td>
+                <td><a href="{{ apk.gdrive_link }}" target="_blank" class="link-text">Mở link</a></td>
+                <td>{{ apk.date_added.split(' ')[0] }}</td>
+                <td>
+                    <a href="/admin/delete/{{ apk.id }}" class="delete-btn" onclick="return confirm('Bạn có chắc chắn muốn xóa?')">Xóa</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center">Chưa có ứng dụng nào.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function toggleForm() {
+    const form = document.getElementById('uploadForm');
+    form.style.display = form.style.display === 'none' ? 'block' : 'none';
+}
+</script>
+{% endblock %}

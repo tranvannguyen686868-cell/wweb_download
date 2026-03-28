@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Trang chủ | APK Download Center{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Ứng dụng Chăm Sóc Người Già</h1>
+    <p>Giải pháp sức khỏe toàn diện cho người thân của bạn.</p>
+</section>
+
+<div class="apk-grid">
+    {% for apk in apks %}
+    <div class="apk-card">
+        <div class="apk-icon">
+            <img src="https://img.icons8.com/color/96/000000/android-os.png" alt="APK Icon">
+        </div>
+        <div class="apk-info">
+            <h3>{{ apk.name }}</h3>
+            <span class="version">Version {{ apk.version }}</span>
+            {% if apk.notification %}
+                <p class="announcement">{{ apk.notification }}</p>
+            {% endif %}
+            <a href="{{ url_for('details', id=apk.id) }}" class="download-btn">
+                Xem chi tiết
+            </a>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>Chưa có ứng dụng nào được đăng tải.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

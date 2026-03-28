@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Đăng nhập Quản trị | APK Download Center{% endblock %}
+
+{% block content %}
+<div class="form-container login-form">
+    <h2>Đăng nhập Hệ thống</h2>
+    <form action="/login" method="POST">
+        <div class="input-group">
+            <label for="username">Tài khoản</label>
+            <input type="text" id="username" name="username" required placeholder="Nhập tên đăng nhập">
+        </div>
+        <div class="input-group">
+            <label for="password">Mật khẩu</label>
+            <input type="password" id="password" name="password" required placeholder="Nhập mật khẩu">
+        </div>
+        <button type="submit" class="submit-btn">Đăng nhập</button>
+    </form>
+</div>
+{% endblock %}

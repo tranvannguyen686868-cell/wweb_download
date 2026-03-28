@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{{ apk.name }} - Chi tiết | Icare{% endblock %}
+
+{% block content %}
+<div class="details-container">
+    <div class="details-left">
+        <div class="details-header">
+            <img src="https://img.icons8.com/color/96/000000/android-os.png" alt="APK Icon" class="large-icon">
+            <div class="details-title">
+                <h1>{{ apk.name }}</h1>
+                <span class="version-tag">Phiên bản {{ apk.version }}</span>
+            </div>
+        </div>
+        
+        <div class="details-info">
+            <h3>Thông tin bản phát hành</h3>
+            <p><strong>Ngày phát hành:</strong> {{ apk.date_added.split(' ')[0] }}</p>
+            <p><strong>Phát triển bởi:</strong> Icare Team</p>
+            
+            {% if apk.notification %}
+            <div class="release-notes">
+                <h4>Ghi chú từ nhà phát triển:</h4>
+                <p>{{ apk.notification }}</p>
+            </div>
+            {% endif %}
+            
+            <p class="description">
+                Đây là phiên bản chính thức của ứng dụng Icare dành cho thiết bị Android. 
+                Ứng dụng giúp theo dõi sức khỏe và hỗ trợ chăm sóc người già một cách chuyên nghiệp và tận tâm.
+            </p>
+        </div>
+    </div>
+    
+    <div class="details-right">
+        <div class="download-card">
+            <h3>Tải về ngay</h3>
+            <p>Dung lượng dự kiến: ~45 MB</p>
+            <a href="{{ apk.gdrive_link }}" target="_blank" class="big-download-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Bắt đầu Tải về
+            </a>
+            <p class="download-disclaimer">Tệp APK được lưu trữ an toàn trên Google Drive.</p>
+        </div>
+    </div>
+</div>
+
+<div class="back-link">
+    <a href="/">&larr; Quay lại trang chủ</a>
+</div>
+{% endblock %}
